@@ -1,59 +1,733 @@
-<!-- Meta Pixel Code -->
-<script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Poker Room Korea</title>
 
-  fbq('init', '1601513984482919');
-  fbq('track', 'PageView');
-</script>
-<noscript>
-  <img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1601513984482919&ev=PageView&noscript=1"/>
-</noscript>
-<!-- End Meta Pixel Code -->
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
 
-<section class="hero">
-  <h1>Официальный покер-рум в Корее</h1>
-  <p>
-    Играйте в покер онлайн на надежной платформе с быстрыми столами,
-    прозрачными правилами и поддержкой игроков.
-  </p>
+    fbq('init', '1601513984482919');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1601513984482919&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel Code -->
 
-  <a href="https://t.me/+d-jmDT0COWcyMTNi" class="telegram-btn">
-    Перейти в Telegram
-  </a>
-</section>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<section class="benefits">
-  <h2>Почему выбирают нас</h2>
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(210, 165, 80, .25), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(140, 30, 30, .35), transparent 35%),
+        #080808;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-  <div class="benefit">
-    <h3>Официальная платформа</h3>
-    <p>Безопасная регистрация, честные игры и прозрачные условия.</p>
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      z-index: 1;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      padding: 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f6d98b, #9f6b18);
+      color: #111;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 30px rgba(246, 217, 139, .35);
+      font-size: 22px;
+    }
+
+    .top-btn {
+      padding: 13px 22px;
+      border: 1px solid rgba(246, 217, 139, .45);
+      border-radius: 999px;
+      color: #f6d98b;
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(14px);
+      transition: .3s;
+    }
+
+    .top-btn:hover {
+      background: rgba(246, 217, 139, .14);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: calc(100vh - 100px);
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 50px;
+      padding: 40px 0 90px;
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(246,217,139,.28);
+      color: #f6d98b;
+      background: rgba(246,217,139,.08);
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 88px);
+      line-height: .92;
+      letter-spacing: -0.06em;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+
+    .gold {
+      background: linear-gradient(135deg, #fff4c7, #d19b39 50%, #8d5d16);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      color: rgba(255,255,255,.72);
+      font-size: 20px;
+      line-height: 1.7;
+      max-width: 650px;
+      margin-bottom: 36px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .telegram-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 30px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #101010;
+      background: linear-gradient(135deg, #fff2bd, #d6a23d, #8f5f18);
+      box-shadow:
+        0 18px 45px rgba(214,162,61,.28),
+        inset 0 1px 0 rgba(255,255,255,.5);
+      transition: .35s;
+    }
+
+    .telegram-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 26px 60px rgba(214,162,61,.42);
+    }
+
+    .secondary {
+      color: rgba(255,255,255,.68);
+      font-size: 14px;
+    }
+
+    .visual {
+      position: relative;
+      height: 620px;
+    }
+
+    .glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214,162,61,.55), transparent 68%);
+      filter: blur(10px);
+      top: 80px;
+      left: 80px;
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .card {
+      position: absolute;
+      width: 210px;
+      height: 310px;
+      border-radius: 24px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.96), rgba(220,220,220,.92));
+      box-shadow:
+        0 35px 90px rgba(0,0,0,.55),
+        inset 0 0 0 1px rgba(255,255,255,.8);
+      color: #111;
+      padding: 22px;
+      transform-style: preserve-3d;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+
+    .card .rank {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: .9;
+    }
+
+    .card .suit {
+      font-size: 58px;
+      margin-top: 8px;
+    }
+
+    .card .big-suit {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      font-size: 92px;
+      opacity: .13;
+    }
+
+    .card-red {
+      color: #b30f21;
+      top: 70px;
+      left: 105px;
+      transform: rotate(-16deg);
+      z-index: 3;
+      animation: floatA 5s ease-in-out infinite;
+    }
+
+    .card-black {
+      color: #111;
+      top: 155px;
+      left: 270px;
+      transform: rotate(13deg);
+      z-index: 4;
+      animation: floatB 5.5s ease-in-out infinite;
+    }
+
+    .chip {
+      position: absolute;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #151515 0 28%, transparent 29%),
+        repeating-conic-gradient(#d6a23d 0 14deg, #111 14deg 28deg);
+      border: 10px solid #d6a23d;
+      box-shadow: 0 25px 60px rgba(0,0,0,.45);
+      z-index: 5;
+    }
+
+    .chip::after {
+      content: "VIP";
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      background: #111;
+      display: grid;
+      place-items: center;
+      color: #f6d98b;
+      font-weight: 900;
+      letter-spacing: .08em;
+      font-size: 16px;
+    }
+
+    .chip-one {
+      left: 30px;
+      bottom: 120px;
+      animation: floatB 4.8s ease-in-out infinite;
+    }
+
+    .chip-two {
+      right: 30px;
+      bottom: 190px;
+      transform: scale(.75);
+      animation: floatA 5.6s ease-in-out infinite;
+    }
+
+    .panel {
+      position: absolute;
+      left: 120px;
+      bottom: 42px;
+      width: 360px;
+      padding: 24px;
+      border-radius: 28px;
+      background: rgba(15,15,15,.72);
+      border: 1px solid rgba(246,217,139,.18);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 90px rgba(0,0,0,.42);
+      z-index: 6;
+    }
+
+    .panel-title {
+      color: #f6d98b;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: #fff2bd;
+      font-size: 21px;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      font-size: 12px;
+      color: rgba(255,255,255,.56);
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: clamp(34px, 5vw, 58px);
+      letter-spacing: -.04em;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: rgba(255,255,255,.62);
+      max-width: 680px;
+      margin: 0 auto 44px;
+      line-height: 1.7;
+      font-size: 18px;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .benefit {
+      padding: 34px;
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+      border: 1px solid rgba(246,217,139,.14);
+      box-shadow: 0 24px 70px rgba(0,0,0,.25);
+      transition: .3s;
+    }
+
+    .benefit:hover {
+      transform: translateY(-8px);
+      border-color: rgba(246,217,139,.38);
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f6d98b, #9f6b18);
+      color: #111;
+      font-size: 26px;
+      margin-bottom: 22px;
+    }
+
+    .benefit h3 {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .benefit p {
+      color: rgba(255,255,255,.62);
+      line-height: 1.65;
+    }
+
+    .cta-block {
+      position: relative;
+      overflow: hidden;
+      border-radius: 40px;
+      padding: 70px 40px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top, rgba(246,217,139,.28), transparent 45%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border: 1px solid rgba(246,217,139,.22);
+      box-shadow: 0 35px 100px rgba(0,0,0,.35);
+    }
+
+    .cta-block::before {
+      content: "♠ ♥ ♦ ♣";
+      position: absolute;
+      inset: auto 0 -40px 0;
+      font-size: 130px;
+      color: rgba(255,255,255,.035);
+      letter-spacing: .12em;
+      pointer-events: none;
+    }
+
+    .cta-block h2 {
+      font-size: clamp(34px, 5vw, 64px);
+      letter-spacing: -.05em;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .cta-block p {
+      color: rgba(255,255,255,.68);
+      max-width: 620px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    footer {
+      padding: 34px 0;
+      text-align: center;
+      color: rgba(255,255,255,.38);
+      font-size: 13px;
+    }
+
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0) rotate(-16deg); }
+      50% { transform: translateY(-18px) rotate(-12deg); }
+    }
+
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0) rotate(13deg); }
+      50% { transform: translateY(16px) rotate(17deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: .65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @media (max-width: 900px) {
+      header {
+        gap: 16px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 30px;
+      }
+
+      .visual {
+        height: 500px;
+      }
+
+      .card {
+        width: 170px;
+        height: 250px;
+      }
+
+      .card-red {
+        left: 45px;
+      }
+
+      .card-black {
+        left: 180px;
+      }
+
+      .panel {
+        left: 20px;
+        right: 20px;
+        width: auto;
+      }
+
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .top-btn {
+        display: none;
+      }
+
+      .hero-text {
+        font-size: 17px;
+      }
+
+      .telegram-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .visual {
+        height: 430px;
+      }
+
+      .card {
+        width: 145px;
+        height: 215px;
+        padding: 17px;
+      }
+
+      .card .rank {
+        font-size: 34px;
+      }
+
+      .card .suit {
+        font-size: 44px;
+      }
+
+      .card-red {
+        left: 25px;
+        top: 60px;
+      }
+
+      .card-black {
+        left: 145px;
+        top: 130px;
+      }
+
+      .chip {
+        width: 88px;
+        height: 88px;
+      }
+
+      .chip::after {
+        inset: 20px;
+        font-size: 12px;
+      }
+
+      .panel {
+        bottom: 8px;
+        padding: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 55px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="noise"></div>
+
+    <header class="container">
+      <div class="logo">
+        <div class="logo-mark">♠</div>
+        <span>Korea Poker</span>
+      </div>
+
+      <a class="top-btn" href="https://t.me/+d-jmDT0COWcyMTNi">
+        Telegram
+      </a>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div>
+          <div class="badge">♛ Premium Poker Experience</div>
+
+          <h1>
+            Официальный <span class="gold">покер-рум</span> в Корее
+          </h1>
+
+          <p class="hero-text">
+            Закрытое poker-комьюнити с премиальной атмосферой, быстрым доступом,
+            живыми играми, турнирами и персональной поддержкой через Telegram.
+          </p>
+
+          <div class="actions">
+            <a class="telegram-btn" href="https://t.me/+d-jmDT0COWcyMTNi">
+              <span>Написать в Telegram</span>
+              <span>→</span>
+            </a>
+
+            <div class="secondary">
+              Быстрый вход · Поддержка · Актуальные игры
+            </div>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="glow"></div>
+
+          <div class="card card-red">
+            <div class="rank">A</div>
+            <div class="suit">♥</div>
+            <div class="big-suit">♥</div>
+          </div>
+
+          <div class="card card-black">
+            <div class="rank">K</div>
+            <div class="suit">♠</div>
+            <div class="big-suit">♠</div>
+          </div>
+
+          <div class="chip chip-one"></div>
+          <div class="chip chip-two"></div>
+
+          <div class="panel">
+            <div class="panel-title">VIP Poker Access</div>
+            <p style="color:rgba(255,255,255,.64);line-height:1.6;">
+              Получите доступ к играм, турнирам и консультации через Telegram.
+            </p>
+
+            <div class="stats">
+              <div class="stat">
+                <strong>24/7</strong>
+                <span>Поддержка</span>
+              </div>
+              <div class="stat">
+                <strong>VIP</strong>
+                <span>Формат</span>
+              </div>
+              <div class="stat">
+                <strong>KR</strong>
+                <span>Корея</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container">
+        <h2 class="section-title">
+          Почему выбирают <span class="gold">нас</span>
+        </h2>
+
+        <p class="section-subtitle">
+          Всё, что нужно игроку: удобный вход, красивые столы, быстрые ответы
+          и премиальный формат общения.
+        </p>
+
+        <div class="benefits">
+          <div class="benefit">
+            <div class="icon">♠</div>
+            <h3>Премиальный доступ</h3>
+            <p>
+              Закрытый формат, аккуратная регистрация и персональное сопровождение
+              для новых игроков.
+            </p>
+          </div>
+
+          <div class="benefit">
+            <div class="icon">♦</div>
+            <h3>Игры и турниры</h3>
+            <p>
+              Кэш-столы, события и активные игры для игроков разного уровня.
+            </p>
+          </div>
+
+          <div class="benefit">
+            <div class="icon">♣</div>
+            <h3>Telegram-поддержка</h3>
+            <p>
+              Все вопросы, доступ и актуальная информация — напрямую через Telegram.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="cta-block">
+          <h2>
+            Готовы войти в <span class="gold">игру?</span>
+          </h2>
+
+          <p>
+            Нажмите кнопку ниже, чтобы перейти в Telegram и получить информацию
+            о доступе к покер-руму.
+          </p>
+
+          <a class="telegram-btn" href="https://t.me/+d-jmDT0COWcyMTNi">
+            Перейти в Telegram
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      © 2026 Korea Poker. Premium Poker Community.
+    </footer>
   </div>
-
-  <div class="benefit">
-    <h3>Игры каждый день</h3>
-    <p>Кэш-столы, турниры и специальные события для игроков разного уровня.</p>
-  </div>
-
-  <div class="benefit">
-    <h3>Поддержка в Telegram</h3>
-    <p>Получите консультацию, помощь с регистрацией и актуальные новости.</p>
-  </div>
-</section>
-
-<section class="cta">
-  <h2>Начните играть уже сегодня</h2>
-  <p>Свяжитесь с нами в Telegram и получите доступ к официальному покер-руму.</p>
-
-  <a href="https://t.me/+d-jmDT0COWcyMTNi" class="telegram-btn">
-    Написать в Telegram
-  </a>
-</section>
+</body>
+</html>
